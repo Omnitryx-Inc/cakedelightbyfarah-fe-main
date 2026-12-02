@@ -1,0 +1,43 @@
+- id: statement
+  title: "Statement wedding cakes"
+  items:
+    - { file: "urn-in-bloom", w: 1058, h: 1881, alt: "Tall white wedding cake with a sculpted urn and sugar blooms" }
+    - { file: "tulle-and-pearls", w: 1060, h: 1831, alt: "White wedding cake with edible tulle, pearls and a black accent tier" }
+    - { file: "rose-cascade", w: 1080, h: 1080, alt: "White sculpted wedding cake with a cascade of sugar roses" }
+    - { file: "midnight-blooms", w: 1080, h: 1080, alt: "White wedding cake with large sugar flowers on a dark stage" }
+    - { file: "golden-drift", w: 1080, h: 1920, alt: "White wedding cake with a sculpted skirt and gold details" }
+    - { file: "ruffled-hem", w: 1080, h: 1920, alt: "Tall white wedding cake with a ruffled sugar hem" }
+    - { file: "garden-ascent", w: 965, h: 1462, alt: "Five tier white wedding cake with climbing sugar flowers and ruffles" }
+    - { file: "marble-drape", w: 1080, h: 1919, alt: "Marbled wedding cake draped in sculpted fondant" }
+    - { file: "cloud-skirt", w: 1080, h: 1080, alt: "White textured wedding cake resting on a cloud of sugar ruffles" }
+    - { file: "sage-drape", w: 1080, h: 1920, alt: "Sage green draped wedding cake with pink sugar roses" }
+    - { file: "palace-tiers", w: 1080, h: 1080, alt: "Ornate ivory wedding cake with palace inspired details" }
+    - { file: "floating-feathers", w: 1080, h: 1919, alt: "White floating wedding cake with feathered base and orchids" }
+    - { file: "lace-and-bow", w: 1080, h: 1920, alt: "White wedding cake with sugar lace and a draped bow" }
+- id: simple
+  title: "Simple and elegant wedding cakes"
+  items:
+    - { file: "ink-edged-petals", w: 999, h: 1776, alt: "White wedding cake with ink edged sugar petals" }
+    - { file: "silk-bloom", w: 1080, h: 1920, alt: "Four tier white wedding cake with one oversized silk like bloom" }
+    - { file: "porcelain-curl", w: 1079, h: 1203, alt: "Minimal white wedding cake with curled porcelain edges" }
+    - { file: "white-orchard", w: 1045, h: 1858, alt: "White wedding cake with climbing white sugar flowers" }
+    - { file: "brush-ribbon", w: 1038, h: 1610, alt: "White wedding cake with a hand painted black ribbon line and sugar roses" }
+    - { file: "orchid-vine", w: 1079, h: 1577, alt: "White wedding cake with a delicate orchid vine" }
+    - { file: "sugar-roses", w: 1080, h: 1558, alt: "White wedding cake with blush sugar roses and blue blooms" }
+    - { file: "vintage-swag", w: 1080, h: 886, alt: "White vintage wedding cake with piped swags" }
+    - { file: "draped-column", w: 965, h: 1653, alt: "White wedding cake with a softly draped column" }
+    - { file: "toile-bands", w: 1080, h: 1350, alt: "White wedding cake with hand painted toile bands" }
+    - { file: "champagne-roses", w: 1080, h: 1920, alt: "White three tier cake with champagne sugar roses" }
+- id: special
+  title: "Special occasions cakes"
+  items:
+    - { file: "blossom-communion", w: 1080, h: 1551, alt: "White communion cake with blush blossoms and ruffles" }
+    - { file: "gilded-sash", w: 1008, h: 1623, alt: "White two tier cake with a gold and grey sugar sash" }
+    - { file: "sage-baptism", w: 1080, h: 1392, alt: "White baptism cake with sage green palette knife texture" }
+    - { file: "dove-communion", w: 1080, h: 1920, alt: "White communion cake with a cross and sugar dove wings" }
+    - { file: "blue-velvet", w: 947, h: 1388, alt: "Dusty blue engagement cake with blush sugar flowers" }
+    - { file: "noir-sculpture", w: 1079, h: 1135, alt: "Black sculptural cake with metallic sugar work" }
+    - { file: "pink-pleats", w: 1080, h: 1920, alt: "White pleated cake with pink sugar butterflies and blossoms" }
+    - { file: "cathedral-light", w: 1080, h: 1920, alt: "White cake with a glowing cross and charcoal drape" }
+    - { file: "burgundy-blush", w: 1080, h: 1390, alt: "Blush engagement cake with burgundy sugar flowers" }
+    - { file: "powder-blue", w: 1050, h: 1615, alt: "Powder blue engagement cake with sugar flowers and silver accents" }

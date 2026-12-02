@@ -1,0 +1,41 @@
+title: "Cake Delight by Farah"
+description: "Luxury wedding and special event cake designer. Custom, hand crafted cakes with sugar flowers and sculptural detail, serving Toronto and the GTA."
+
+# Launch checklist: when the custom domain goes live, set url to
+# https://www.cakedelightbyfarah.ca and set staging to false.
+url: "https://omnitryx-inc.github.io"
+baseurl: ""
+staging: true
+
+email: "cakedelightbyfarah@gmail.com"
+instagram: "https://www.instagram.com/cake_delight_by_farah/"
+form_endpoint: "https://forms.omnitryx.ca/contact"
+form_client: "cakedelightbyfarah"
+
+markdown: kramdown
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+  - jekyll-redirect-from
+
+include:
+  - pages
+
+defaults:
+  - scope:
+      path: ""
+      type: "pages"
+    values:
+      layout: "default"
+      image: "/assets/images/brand/og.jpg"
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor
+  - README.md
+  - _site
+  - .gitignore
+  - .DS_Store

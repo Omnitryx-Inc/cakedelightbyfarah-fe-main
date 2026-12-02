@@ -1,0 +1,9 @@
+- { name: "Vanilla", text: "Vanilla sponge filled with silky Italian Meringue Buttercream infused with real Vanilla beans", s1: "#ead7a6", s2: "#ead7a6", f1: "#fbf6e8", f2: "#fbf6e8" }
+- { name: "Double chocolate", text: "Chocolate sponge layered with rich Lindt Chocolate Ganache", note: "Optional additions: Hazelnut, Whiskey, Raspberry, or Orange (extra charge may apply)", s1: "#55311f", s2: "#55311f", f1: "#26130c", f2: "#26130c" }
+- { name: "Strawberry", text: "Vanilla sponge with Homemade Organic Strawberry Puree and Custard Cream", s1: "#ead7a6", s2: "#ead7a6", f1: "#d4606c", f2: "#f6e5ae" }
+- { name: "Mocha", text: "Layers of Chocolate and Vanilla sponge with Fresh Espresso enriched Italian Buttercream, and Lindt Chocolate Ganache", s1: "#55311f", s2: "#ead7a6", f1: "#b58f68", f2: "#26130c" }
+- { name: "Pistachio", price: "+$1/serving", text: "Vanilla sponge with Pistachio Cream and loads of freshly roasted and chopped Pistachios", s1: "#ead7a6", s2: "#ead7a6", f1: "#a5b266", f2: "#8b9a4c" }
+- { name: "Carrot", text: "Rich and Spicy Carrot Cake with White Lindt Chocolate Cream Cheese filling", s1: "#b0703a", s2: "#b0703a", f1: "#f7efdf", f2: "#f7efdf" }
+- { name: "Velvet", text: "Red or White sponge with Lindt Chocolate enriched Cream Cheese filling", s1: "#8c1f2c", s2: "#8c1f2c", f1: "#f5ebdb", f2: "#f5ebdb" }
+- { name: "Lotus Biscoff", text: "Vanilla sponge with Lindt White Chocolate Cream Cheese filling and freshly Homemade Lotus Biscoff Spread", s1: "#ead7a6", s2: "#ead7a6", f1: "#f7efdf", f2: "#b4743a" }
+- { name: "Lemon raspberry", text: "Vanilla sponge with layers of Creamy Lemon filling, and homemade Raspberry Puree", s1: "#ead7a6", s2: "#ead7a6", f1: "#f4dd72", f2: "#b02a50" }

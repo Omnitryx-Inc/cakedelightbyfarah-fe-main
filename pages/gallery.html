@@ -1,0 +1,41 @@
+---
+layout: default
+title: "Wedding & Special Occasion Cake Gallery | Cake Delight by Farah"
+description: "Statement wedding cakes, simple and elegant wedding cakes, and special occasion cakes by Farah, serving Toronto and the GTA."
+permalink: /gallery/
+redirect_from:
+  - /pictures-full-collection/
+---
+
+<section class="page-hero page-hero-short">
+  <div class="container page-hero-grid">
+    <h1>Gallery</h1>
+    <nav class="gallery-nav" aria-label="Collections">
+      {% for c in site.data.gallery %}<a href="#{{ c.id }}">{{ c.title }}</a>
+      {% endfor %}
+    </nav>
+  </div>
+</section>
+
+{% for c in site.data.gallery %}
+<section class="collection" id="{{ c.id }}">
+  <div class="container">
+    <h2 data-reveal>{{ c.title }}</h2>
+    <div class="masonry">
+      {% for item in c.items %}{% include gallery-item.html item=item collection=c.id %}{% endfor %}
+    </div>
+  </div>
+</section>
+{% endfor %}
+
+<dialog class="lightbox" aria-label="Photo viewer">
+  <img alt="" />
+  <div class="lightbox-bar">
+    <button class="text-btn" type="button" data-prev>Previous</button>
+    <span class="lightbox-count"></span>
+    <button class="text-btn" type="button" data-next>Next</button>
+  </div>
+  <button class="text-btn lightbox-close" type="button" data-close>Close</button>
+</dialog>
+
+{% include cta.html %}

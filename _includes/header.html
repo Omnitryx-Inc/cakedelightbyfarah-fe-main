@@ -1,0 +1,13 @@
+<header class="site-header">
+  <a class="brand" href="{{ '/' | relative_url }}">
+    <img src="{{ '/assets/images/brand/logo-white.webp' | relative_url }}" alt="Cake Delight by Farah" width="900" height="258" />
+  </a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+    <span class="menu-label">Menu</span>
+  </button>
+  <nav id="site-nav" class="site-nav" aria-label="Main">
+    {% for item in site.data.nav %}
+    <a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a>
+    {% endfor %}
+  </nav>
+</header>

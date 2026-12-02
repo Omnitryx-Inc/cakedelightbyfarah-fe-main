@@ -1,0 +1,55 @@
+---
+layout: default
+title: "Contact Us | Cake Delight by Farah"
+description: "Contact Farah about your wedding or special event cake. Serving Toronto and the GTA, with a reply within 24-48 hours."
+permalink: /contact-us/
+---
+
+<section class="contact">
+  <img class="contact-rose" src="{{ '/assets/images/cutouts/rose-stem.webp' | relative_url }}" alt="Hand holding a long stem blush sugar rose" width="405" height="642" />
+  <div class="container contact-grid">
+
+    <div class="contact-intro">
+      <h1>Contact us</h1>
+      <p class="lead">We'd love to hear from you! Whether you're ready to book your cake or have questions about design options, flavors, or availability, feel free to reach out. I will personally guide you through every step of the process to ensure your cake is exactly as you envision.</p>
+      <p>You can also <a class="inline-link" href="{{ site.instagram }}" target="_blank" rel="noopener">message us on Instagram</a> or reach out via email to <a class="inline-link" href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>
+      <div class="brief">
+        <h2>To help us assist you</h2>
+        <p>Please include the following in your message:</p>
+        <ul>
+          <li>Event date</li>
+          <li>Type of event (wedding, engagement, communion, etc.)</li>
+          <li>Approximate number of guests, and number of servings needed</li>
+          <li>Design ideas or theme (share inspirational pictures of colours and decor if possible)</li>
+          <li>Delivery address or venue name</li>
+          <li>And please share your budget</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="contact-panel">
+      <form class="contact-form" action="{{ site.form_endpoint }}" method="POST" data-email="{{ site.email }}">
+        <input type="hidden" name="client" value="{{ site.form_client }}">
+        <input type="hidden" name="form_type" value="contact">
+        <p class="form-intro">Please fill out the form below for a quick email, and I will respond to you within 24-48 hours. <strong>Please check your junk mail for our reply.</strong></p>
+        <div class="field"><label for="f-name">Name</label><input id="f-name" type="text" name="name" autocomplete="name" required /></div>
+        <div class="field"><label for="f-email">Email</label><input id="f-email" type="email" name="email" autocomplete="email" required /></div>
+        <div class="field"><label for="f-phone">Phone number</label><input id="f-phone" type="tel" name="phone" autocomplete="tel" data-label="Phone number" /></div>
+        <div class="field"><label for="f-date">Date of the event</label><input id="f-date" type="date" name="event_date" data-label="Date of the event" aria-describedby="date-note" /><span class="field-note" id="date-note" role="status"></span></div>
+        <div class="field"><label for="f-guests">Total number of guests expected</label><input id="f-guests" type="text" inputmode="numeric" name="guests" data-label="Total number of guests expected" /></div>
+        <div class="field"><label for="f-servings">Number of cake servings needed</label><input id="f-servings" type="text" inputmode="numeric" name="servings" data-label="Number of cake servings needed" /></div>
+        <div class="field"><label for="f-address">Delivery address (if needed)</label><input id="f-address" type="text" name="delivery_address" autocomplete="street-address" data-label="Delivery address" /></div>
+        <div class="field"><label for="f-budget">Budget</label><input id="f-budget" type="text" name="budget" data-label="Budget" aria-describedby="budget-note" /></div>
+        <p class="budget-note" id="budget-note">Sharing your budget early in the planning process is essential for a smooth and enjoyable experience. It helps us focus on designs that align with your financial plan, saving time and ensuring a tailored approach. <a class="inline-link" href="{{ '/policies/' | relative_url }}">Refer to our policies and prices</a>.</p>
+        <div class="field field-wide"><label for="f-message">Event details and cake vision</label><textarea id="f-message" name="message" rows="5" required></textarea></div>
+        <button type="submit" class="btn">Send message</button>
+        <p class="form-error" role="alert" hidden></p>
+      </form>
+      <div class="form-success" tabindex="-1" hidden>
+        <h2>Thank you</h2>
+        <p>Your message has been sent. I will respond to you within 24-48 hours. Please check your junk mail for our reply.</p>
+      </div>
+    </div>
+
+  </div>
+</section>

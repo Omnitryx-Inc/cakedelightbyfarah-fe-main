@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>{{ page.title }}</title>
+  {% if site.staging %}<meta name="robots" content="noindex" />{% endif %}
+  {% seo title=false %}
+  <meta name="theme-color" content="#131315" />
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600&family=Prata&display=swap" rel="stylesheet">
+  {% if page.preload %}<link rel="preload" as="image" href="{{ page.preload | relative_url }}">{% endif %}
+  <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}" />
+  <link rel="icon" type="image/png" href="{{ '/assets/images/brand/icon.png' | relative_url }}">
+  <link rel="apple-touch-icon" href="{{ '/assets/images/brand/icon.png' | relative_url }}">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Bakery",
+    "name": "Cake Delight by Farah",
+    "description": {{ site.description | jsonify }},
+    "url": {{ '/' | absolute_url | jsonify }},
+    "image": {{ '/assets/images/brand/og.jpg' | absolute_url | jsonify }},
+    "email": {{ site.email | jsonify }},
+    "foundingDate": "2012",
+    "founder": { "@type": "Person", "name": "Farah Asaad" },
+    "address": { "@type": "PostalAddress", "addressLocality": "Milton", "addressRegion": "ON", "addressCountry": "CA" },
+    "areaServed": ["Toronto", "Greater Toronto Area"],
+    "sameAs": [{{ site.instagram | jsonify }}]
+  }
+  </script>
+  <script src="{{ '/assets/js/main.js' | relative_url }}" defer></script>
+</head>
+
+<body class="{{ page.body_class }}">
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  {% include header.html %}
+
+  <main id="main">
+    {{ content }}
+  </main>
+
+  {% include footer.html %}
+
+</body>
+</html>

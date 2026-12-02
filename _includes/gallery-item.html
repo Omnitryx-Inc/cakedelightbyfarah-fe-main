@@ -1,0 +1,6 @@
+<button class="piece" type="button" data-full="{{ '/assets/images/gallery/' | append: include.item.file | append: '.webp' | relative_url }}" data-alt="{{ include.item.alt }}" data-collection="{{ include.collection }}">
+  <img src="{{ '/assets/images/gallery/' | append: include.item.file | append: '-600.webp' | relative_url }}"
+       srcset="{{ '/assets/images/gallery/' | append: include.item.file | append: '-600.webp' | relative_url }} 600w, {{ '/assets/images/gallery/' | append: include.item.file | append: '.webp' | relative_url }} {{ include.item.w }}w"
+       sizes="(max-width: 700px) 46vw, (max-width: 1100px) 31vw, 30vw"
+       width="{{ include.item.w }}" height="{{ include.item.h }}" alt="{{ include.item.alt }}" loading="lazy" />
+</button>

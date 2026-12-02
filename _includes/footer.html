@@ -1,0 +1,17 @@
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <img class="footer-logo" src="{{ '/assets/images/brand/logo-white.webp' | relative_url }}" alt="Cake Delight by Farah" width="900" height="258" loading="lazy" />
+    <nav class="footer-nav" aria-label="Footer">
+      {% for item in site.data.nav %}
+      <a href="{{ item.url | relative_url }}">{{ item.title }}</a>
+      {% endfor %}
+      <a href="{{ '/client-testimonials/' | relative_url }}">Client testimonials</a>
+    </nav>
+    <div class="footer-contact">
+      <a href="{{ site.instagram }}" target="_blank" rel="noopener">Instagram</a>
+      <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+      <span>Serving Toronto &amp; the GTA</span>
+    </div>
+  </div>
+  <div class="container footer-legal">&copy; {{ 'now' | date: '%Y' }} Cake Delight by Farah</div>
+</footer>

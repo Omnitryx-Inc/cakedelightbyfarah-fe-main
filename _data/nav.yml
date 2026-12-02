@@ -1,0 +1,6 @@
+- { title: "About the artist", url: "/about-the-artist/" }
+- { title: "Process", url: "/process/" }
+- { title: "Gallery", url: "/gallery/" }
+- { title: "Flavours", url: "/flavours/" }
+- { title: "Policies", url: "/policies/" }
+- { title: "Contact us", url: "/contact-us/" }

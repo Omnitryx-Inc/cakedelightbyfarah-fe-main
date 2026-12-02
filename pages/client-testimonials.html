@@ -1,0 +1,31 @@
+---
+layout: default
+title: "Client Testimonials | Cake Delight by Farah"
+description: "What brides and clients say about their wedding and special event cakes by Cake Delight by Farah."
+permalink: /client-testimonials/
+---
+
+<section class="page-hero">
+  <div class="container page-hero-grid">
+    <h1>Client testimonials</h1>
+    <div class="page-hero-copy">
+      <p class="lead">We're proud to have created unforgettable cakes for many weddings and special events. But don't take our word for it.</p>
+    </div>
+  </div>
+</section>
+
+<section class="letters">
+  <div class="container letters-grid">
+    {% for t in site.data.testimonials %}
+    <div class="letter" data-reveal>
+      <blockquote>{{ t.pull }}</blockquote>
+      <details>
+        <summary>Full message</summary>
+        <p>{{ t.text }}</p>
+      </details>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+{% include cta.html %}

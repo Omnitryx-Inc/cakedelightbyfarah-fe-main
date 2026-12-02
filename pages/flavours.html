@@ -1,0 +1,65 @@
+---
+layout: default
+title: "Cake Flavours & Tasting | Cake Delight by Farah"
+description: "Vanilla, double chocolate, pistachio, lotus biscoff and more. Cake flavours refined over years, plus pre-order cake tasting cups."
+permalink: /flavours/
+---
+
+<section class="page-hero">
+  <div class="container page-hero-grid">
+    <h1>Cake flavours</h1>
+    <div class="page-hero-copy">
+      <p class="lead">At Cake Delight by Farah, it has taken years of dedication and refinement to perfect each of the flavors we offer. Every recipe has been crafted with care, using only the finest ingredients to achieve a balance of taste and elegance.</p>
+      <p>While trends may come and go, I believe in keeping things simple, focusing on timeless flavors that speak for themselves. However, if you have a particular flavor in mind, I'm always open to discussing custom options to make your cake truly one of a kind.</p>
+    </div>
+  </div>
+</section>
+
+<section class="menu" data-menu>
+  <div class="container menu-grid">
+    <div class="slice" aria-hidden="true">
+      <svg viewBox="0 0 320 400">
+        <defs>
+          <clipPath id="slice-clip"><path d="M44 46 Q44 30 60 30 H260 Q276 30 276 46 V340 H44 Z"/></clipPath>
+          <filter id="crumb" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.05"/></filter>
+        </defs>
+        <g clip-path="url(#slice-clip)">
+          <rect class="icing" x="44" y="30" width="232" height="310"/>
+          <rect class="s1" x="60" y="50" width="216" height="56"/>
+          <rect class="f1" x="60" y="106" width="216" height="20"/>
+          <rect class="s2" x="60" y="126" width="216" height="56"/>
+          <rect class="f2" x="60" y="182" width="216" height="20"/>
+          <rect class="s1" x="60" y="202" width="216" height="56"/>
+          <rect class="f1" x="60" y="258" width="216" height="20"/>
+          <rect class="s2" x="60" y="278" width="216" height="62"/>
+          <rect x="60" y="50" width="216" height="290" filter="url(#crumb)" opacity=".16"/>
+          <rect class="slice-shade" x="44" y="30" width="232" height="310"/>
+        </g>
+        <path class="plate" d="M14 340 H306 A146 10 0 0 1 14 340 Z"/>
+        <path class="plate" d="M146 350 H174 C174 376 184 384 214 388 H106 C136 384 146 376 146 350 Z"/>
+      </svg>
+    </div>
+    <div class="menu-list">
+      {% for f in site.data.flavours %}
+      <article class="flavour" id="{{ f.name | slugify }}" data-s1="{{ f.s1 }}" data-s2="{{ f.s2 }}" data-f1="{{ f.f1 }}" data-f2="{{ f.f2 }}">
+        <h2>{{ f.name }}{% if f.price %} <small>{{ f.price }}</small>{% endif %}</h2>
+        <p>{{ f.text }}</p>
+        {% if f.note %}<p class="note">{{ f.note }}</p>{% endif %}
+      </article>
+      {% endfor %}
+      <p class="allergen">Your cake is not made in a nut-free facility.</p>
+    </div>
+  </div>
+</section>
+
+<section class="tasting">
+  <img class="tasting-bg" src="{{ '/assets/images/studio/peonies.webp' | relative_url }}" alt="" width="1080" height="1919" loading="lazy" />
+  <div class="container tasting-inner" data-reveal>
+    <h2>Cake tasting</h2>
+    <p class="lead">We offer pre-order parfait cups for cake tasting, especially designed for brides who want to sample flavours they are interested in, to make it easier to choose the perfect one for them!</p>
+    <p>Availability is limited and based on our schedule, so please contact us for more details.</p>
+    <a class="btn" href="{{ '/contact-us/' | relative_url }}">Contact us</a>
+  </div>
+</section>
+
+{% include cta.html %}
