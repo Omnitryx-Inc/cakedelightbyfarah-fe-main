@@ -1,0 +1,46 @@
+---
+layout: default
+title: "Frequently Asked Questions | Cake Delight by Farah"
+description: "Booking, pricing, deposits, delivery, tastings and allergens. Answers to the questions couples ask Cake Delight by Farah most."
+permalink: /faq/
+---
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [{% for g in site.data.faq %}{% for i in g.items %}
+    { "@type": "Question", "name": {{ i.q | jsonify }}, "acceptedAnswer": { "@type": "Answer", "text": {{ i.a | jsonify }} } }{% unless forloop.last %},{% endunless %}{% endfor %}{% unless forloop.last %},{% endunless %}{% endfor %}
+  ]
+}
+</script>
+
+<section class="page-hero">
+  <div class="container page-hero-grid">
+    <h1>Questions, answered</h1>
+    <div class="page-hero-copy">
+      <p class="lead">Everything couples usually ask before booking. If your question isn't here, the inquiry form is the quickest way to reach Farah.</p>
+      <a class="btn" href="{{ '/contact-us/' | relative_url }}">Start your inquiry</a>
+    </div>
+  </div>
+</section>
+
+<section class="paper faq">
+  <div class="container">
+    {% for g in site.data.faq %}
+    <div class="faq-group">
+      <h2>{{ g.group }}</h2>
+      <div class="faq-items">
+        {% for i in g.items %}
+        <details>
+          <summary>{{ i.q }}</summary>
+          <p>{{ i.a }}</p>
+        </details>
+        {% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+{% include cta.html %}

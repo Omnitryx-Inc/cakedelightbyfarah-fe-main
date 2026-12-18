@@ -10,6 +10,7 @@
   var lenis = null;
   if (window.Lenis && !reduced && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
     lenis = new window.Lenis({ lerp: 0.085, wheelMultiplier: 0.9 });
+    window.siteLenis = lenis;
     var raf = function (time) {
       lenis.raf(time);
       requestAnimationFrame(raf);
@@ -64,7 +65,7 @@
   });
 
   window.addEventListener('resize', function () {
-    if (window.innerWidth > 960 && document.body.classList.contains('menu-open')) setMenu(false);
+    if (window.innerWidth > 1080 && document.body.classList.contains('menu-open')) setMenu(false);
   });
 
   /* Fade in on scroll */
@@ -239,6 +240,8 @@
       boxImg.src = set[at].dataset.full;
       boxImg.alt = set[at].dataset.alt;
       count.textContent = (at + 1) + ' / ' + set.length;
+      var ask = $('[data-ask]', box);
+      if (ask) ask.href = ask.getAttribute('href').split('?')[0] + '?design=' + set[at].dataset.design;
     };
 
     $$('.piece').forEach(function (piece) {
@@ -273,64 +276,6 @@
       var dx = e.changedTouches[0].clientX - startX;
       if (Math.abs(dx) > 45) load(at + (dx < 0 ? 1 : -1));
       startX = null;
-    });
-  }
-
-  /* Contact form */
-  var form = $('.contact-form');
-  if (form) {
-    var date = $('#f-date', form);
-    var note = $('#date-note', form);
-    var error = $('.form-error', form);
-    var button = $('button[type="submit"]', form);
-    var success = $('.form-success');
-
-    date.addEventListener('change', function () {
-      var days = (new Date(date.value + 'T00:00:00') - new Date()) / 86400000;
-      note.textContent = date.value && days < 28 ? 'A minimum of four-week notice is required for all cake orders.' : '';
-    });
-
-    form.addEventListener('submit', async function (e) {
-      e.preventDefault();
-      error.hidden = true;
-      button.disabled = true;
-
-      /* The forms service takes name, email and message, so the event details travel inside the message */
-      var details = $$('[data-label]', form)
-        .filter(function (el) { return el.value.trim(); })
-        .map(function (el) { return el.dataset.label + ': ' + el.value.trim(); });
-      var message = details.concat(details.length ? [''] : [], [form.elements.message.value.trim()]).join('\n');
-
-      try {
-        var response = await fetch(form.action, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            client: form.elements.client.value,
-            form_type: form.elements.form_type.value,
-            name: form.elements.name.value.trim(),
-            email: form.elements.email.value.trim(),
-            message: message
-          })
-        });
-        var result = await response.json();
-        if (!result.success) throw new Error(result.error);
-        form.hidden = true;
-        success.hidden = false;
-        success.focus();
-      } catch (err) {
-        var subject = encodeURIComponent('Cake inquiry');
-        var mail = document.createElement('a');
-        mail.className = 'inline-link';
-        mail.href = 'mailto:' + form.dataset.email + '?subject=' + subject + '&body=' + encodeURIComponent(message);
-        mail.textContent = 'send it by email instead';
-        error.textContent = 'Your message could not be sent. Please try again, or ';
-        error.appendChild(mail);
-        error.appendChild(document.createTextNode('. Everything you typed is kept.'));
-        error.hidden = false;
-      } finally {
-        button.disabled = false;
-      }
     });
   }
 })();

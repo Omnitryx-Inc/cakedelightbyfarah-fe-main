@@ -1,55 +1,183 @@
 ---
 layout: default
-title: "Contact Us | Cake Delight by Farah"
-description: "Contact Farah about your wedding or special event cake. Serving Toronto and the GTA, with a reply within 24-48 hours."
+title: "Start Your Cake Inquiry | Cake Delight by Farah"
+description: "Tell Farah about your wedding or special event in about two minutes and receive a personal quote within 24-48 hours. Serving Toronto and the GTA."
 permalink: /contact-us/
+scripts: [inquiry]
+redirect_from:
+  - /inquire/
 ---
 
-<section class="contact">
-  <img class="contact-rose" src="{{ '/assets/images/cutouts/rose-stem.webp' | relative_url }}" alt="Hand holding a long stem blush sugar rose" width="405" height="642" />
-  <div class="container contact-grid">
+<section class="inquire">
+  <div class="container inquire-grid">
 
-    <div class="contact-intro">
-      <h1>Contact us</h1>
-      <p class="lead">We'd love to hear from you! Whether you're ready to book your cake or have questions about design options, flavors, or availability, feel free to reach out. I will personally guide you through every step of the process to ensure your cake is exactly as you envision.</p>
-      <p>You can also <a class="inline-link" href="{{ site.instagram }}" target="_blank" rel="noopener">message us on Instagram</a> or reach out via email to <a class="inline-link" href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>
-      <div class="brief">
-        <h2>To help us assist you</h2>
-        <p>Please include the following in your message:</p>
-        <ul>
-          <li>Event date</li>
-          <li>Type of event (wedding, engagement, communion, etc.)</li>
-          <li>Approximate number of guests, and number of servings needed</li>
-          <li>Design ideas or theme (share inspirational pictures of colours and decor if possible)</li>
-          <li>Delivery address or venue name</li>
-          <li>And please share your budget</li>
-        </ul>
-      </div>
-    </div>
+    <aside class="inquire-intro">
+      <h1>Start your cake inquiry</h1>
+      <p class="lead">A few quick questions, about two minutes. Everything Farah needs to send you a personal quote, in one message.</p>
+      <ul class="promise">
+        <li><strong>Personal reply in 24-48 hours.</strong> Please check your junk mail.</li>
+        <li><strong>No phone or in-person consultations.</strong> Every detail stays in writing, easy to refer back to.</li>
+        <li><strong>Prefer to write?</strong> Email <a class="inline-link" href="mailto:{{ site.email }}">{{ site.email }}</a> or <a class="inline-link" href="{{ site.instagram }}" target="_blank" rel="noopener">message us on Instagram</a>.</li>
+      </ul>
+      <p class="inquire-faq">Have a question first? <a class="inline-link" href="{{ '/faq/' | relative_url }}">Read the FAQ</a></p>
+    </aside>
 
-    <div class="contact-panel">
-      <form class="contact-form" action="{{ site.form_endpoint }}" method="POST" data-email="{{ site.email }}">
-        <input type="hidden" name="client" value="{{ site.form_client }}">
-        <input type="hidden" name="form_type" value="contact">
-        <p class="form-intro">Please fill out the form below for a quick email, and I will respond to you within 24-48 hours. <strong>Please check your junk mail for our reply.</strong></p>
-        <div class="field"><label for="f-name">Name</label><input id="f-name" type="text" name="name" autocomplete="name" required /></div>
-        <div class="field"><label for="f-email">Email</label><input id="f-email" type="email" name="email" autocomplete="email" required /></div>
-        <div class="field"><label for="f-phone">Phone number</label><input id="f-phone" type="tel" name="phone" autocomplete="tel" data-label="Phone number" /></div>
-        <div class="field"><label for="f-date">Date of the event</label><input id="f-date" type="date" name="event_date" data-label="Date of the event" aria-describedby="date-note" /><span class="field-note" id="date-note" role="status"></span></div>
-        <div class="field"><label for="f-guests">Total number of guests expected</label><input id="f-guests" type="text" inputmode="numeric" name="guests" data-label="Total number of guests expected" /></div>
-        <div class="field"><label for="f-servings">Number of cake servings needed</label><input id="f-servings" type="text" inputmode="numeric" name="servings" data-label="Number of cake servings needed" /></div>
-        <div class="field"><label for="f-address">Delivery address (if needed)</label><input id="f-address" type="text" name="delivery_address" autocomplete="street-address" data-label="Delivery address" /></div>
-        <div class="field"><label for="f-budget">Budget</label><input id="f-budget" type="text" name="budget" data-label="Budget" aria-describedby="budget-note" /></div>
-        <p class="budget-note" id="budget-note">Sharing your budget early in the planning process is essential for a smooth and enjoyable experience. It helps us focus on designs that align with your financial plan, saving time and ensuring a tailored approach. <a class="inline-link" href="{{ '/policies/' | relative_url }}">Refer to our policies and prices</a>.</p>
-        <div class="field field-wide"><label for="f-message">Event details and cake vision</label><textarea id="f-message" name="message" rows="5" required></textarea></div>
-        <button type="submit" class="btn">Send message</button>
-        <p class="form-error" role="alert" hidden></p>
+    <div class="inquire-panel">
+      <form class="wizard" novalidate data-demo="{{ site.inquiry_demo }}" data-email="{{ site.email }}" data-endpoint="{{ site.form_endpoint }}" data-client="{{ site.form_client }}" data-assets="{{ '/assets/images/gallery/' | relative_url }}">
+        <div class="wizard-progress" aria-hidden="true"><span></span></div>
+        <p class="wizard-count" aria-live="polite"></p>
+        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <fieldset data-step="occasion">
+          <legend tabindex="-1">What are we celebrating?</legend>
+          <div class="choices choices-3">
+            {% assign occasions = "Wedding,Engagement,Communion,Baptism,Milestone birthday,Other luxury event,Birthday cake" | split: "," %}
+            {% for o in occasions %}
+            <label class="choice"><input type="radio" name="occasion" value="{{ o }}" required><span>{{ o }}</span></label>
+            {% endfor %}
+          </div>
+          <p class="hint hint-warn" data-show-for="occasion=Birthday cake" hidden>We focus on weddings and luxury events, so we don't take regular birthday cakes. Milestone birthdays are very welcome.</p>
+        </fieldset>
+
+        <fieldset data-step="date" hidden>
+          <legend tabindex="-1">When is the event?</legend>
+          <div class="field"><label for="w-date">Event date</label><input id="w-date" type="date" name="event_date" required></div>
+          <label class="check"><input type="checkbox" name="date_tbd" value="yes"><span>We haven't set a date yet</span></label>
+          <p class="hint hint-warn" data-date-note hidden>This is less than four weeks away. We need a minimum of four weeks' notice, but send your inquiry and Farah will let you know if an opening is available.</p>
+          <p class="hint">Reach out once your venue is booked to check availability and secure your date.</p>
+        </fieldset>
+
+        <fieldset data-step="guests" hidden>
+          <legend tabindex="-1">How many guests?</legend>
+          <div class="field-row">
+            <div class="field"><label for="w-guests">Total guests expected</label><input id="w-guests" type="number" name="guests" min="1" max="2000" inputmode="numeric" required></div>
+            <div class="field"><label for="w-servings">Cake servings needed</label><input id="w-servings" type="number" name="servings" min="1" max="2000" inputmode="numeric" required></div>
+          </div>
+          <p class="hint">Cake slabs are available for additional servings, from $5.50 per serving.</p>
+        </fieldset>
+
+        <fieldset data-step="designs" hidden>
+          <legend tabindex="-1">Which cakes do you love?</legend>
+          <p class="hint">Tap any designs that feel like your style. Optional, but it helps Farah understand your vision.</p>
+          <div class="design-tabs" role="tablist">
+            {% for c in site.data.gallery %}<button type="button" class="design-tab{% if forloop.first %} is-active{% endif %}" data-tab="{{ c.id }}">{{ c.title }}</button>{% endfor %}
+          </div>
+          <div class="designs">
+            {% for c in site.data.gallery %}{% for item in c.items %}
+            <label class="design" data-collection="{{ c.id }}"{% unless c.id == site.data.gallery.first.id %} hidden{% endunless %}>
+              <input type="checkbox" name="designs" value="{{ item.file }}" data-label="{{ c.title }}, photo {{ forloop.index }}">
+              <img src="{{ '/assets/images/gallery/' | append: item.file | append: '-600.webp' | relative_url }}" alt="{{ item.alt }}" width="{{ item.w }}" height="{{ item.h }}" loading="lazy">
+            </label>
+            {% endfor %}{% endfor %}
+          </div>
+          <div class="field"><label for="w-theme">Colours, theme or decor (optional)</label><input id="w-theme" type="text" name="theme" placeholder="Ivory and sage, garden ceremony"></div>
+          <div class="field"><label for="w-links">Inspiration links (optional)</label><input id="w-links" type="text" name="inspiration_links" placeholder="Pinterest board or Instagram posts"></div>
+        </fieldset>
+
+        <fieldset data-step="budget" hidden>
+          <legend tabindex="-1">What budget are you working with?</legend>
+          <div class="estimate" data-estimate>
+            <p class="estimate-label">Starting price for <span data-est-servings></span> servings</p>
+            <p class="estimate-value" data-est-value></p>
+            <p class="estimate-note">Custom cakes start at $10 per serving, with a $250 minimum. The final price depends on design and complexity.</p>
+          </div>
+          <div class="choices choices-2">
+            {% assign budgets = "Under $500|500;$500 to $1,000|1000;$1,000 to $2,000|2000;$2,000 to $3,500|3500;$3,500 and up|99999;Not sure yet|0" | split: ";" %}
+            {% for b in budgets %}{% assign parts = b | split: "|" %}
+            <label class="choice"><input type="radio" name="budget" value="{{ parts[0] }}" data-max="{{ parts[1] }}" required><span>{{ parts[0] }}</span></label>
+            {% endfor %}
+          </div>
+          <p class="hint hint-warn" data-budget-note hidden>This is below the starting price for your servings. A smaller decorated cake with cake slabs ($5.50 per serving) can serve the same guests for less. Farah can suggest options.</p>
+          <p class="hint">Sharing your budget early helps Farah focus on designs that fit your plan, saving time for both of you.</p>
+        </fieldset>
+
+        <fieldset data-step="details" hidden>
+          <legend tabindex="-1">Flavours and delivery</legend>
+          <p class="field-label">Flavours you're curious about (optional)</p>
+          <div class="chips">
+            {% for f in site.data.flavours %}<label class="chip"><input type="checkbox" name="flavours" value="{{ f.name }}"><span>{{ f.name }}</span></label>{% endfor %}
+          </div>
+          <label class="check"><input type="checkbox" name="tasting" value="yes"><span>I'd like to pre-order tasting cups</span></label>
+          <p class="field-label">Delivery</p>
+          <div class="choices choices-2">
+            <label class="choice"><input type="radio" name="delivery" value="Delivery and setup" required><span>Delivery and setup</span></label>
+            <label class="choice"><input type="radio" name="delivery" value="Pickup in Milton" required><span>Pickup in Milton</span></label>
+          </div>
+          <div class="field" data-show-for="delivery=Delivery and setup" hidden><label for="w-venue">Venue name or delivery address</label><input id="w-venue" type="text" name="venue" autocomplete="street-address"></div>
+        </fieldset>
+
+        <fieldset data-step="contact" hidden>
+          <legend tabindex="-1">Where should Farah reply?</legend>
+          <div class="field-row">
+            <div class="field"><label for="w-name">Your name</label><input id="w-name" type="text" name="name" autocomplete="name" required></div>
+            <div class="field"><label for="w-email">Email</label><input id="w-email" type="email" name="email" autocomplete="email" required></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="w-phone">Phone (optional)</label><input id="w-phone" type="tel" name="phone" autocomplete="tel"></div>
+            <div class="field">
+              <label for="w-source">How did you find us?</label>
+              <select id="w-source" name="source">
+                <option value="">Choose one</option>
+                <option>Instagram</option>
+                <option>Google</option>
+                <option>Venue or planner</option>
+                <option>Friend or family</option>
+                <option>Magazine</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="field"><label for="w-notes">Anything else Farah should know? (optional)</label><textarea id="w-notes" name="notes" rows="4"></textarea></div>
+          <label class="check"><input type="checkbox" name="policies" value="yes" required><span>I've read the <a class="inline-link" href="{{ '/policies/' | relative_url }}" target="_blank">policies</a>, including the $100 non-refundable deposit and four-week notice.</span></label>
+        </fieldset>
+
+        <fieldset data-step="review" hidden>
+          <legend tabindex="-1">Review your inquiry</legend>
+          <dl class="review" data-review></dl>
+        </fieldset>
+
+        <p class="wizard-error" role="alert" hidden></p>
+
+        <div class="wizard-nav">
+          <button type="button" class="text-btn" data-back hidden>Back</button>
+          <button type="button" class="btn btn-dark" data-next>Continue</button>
+          <button type="submit" class="btn btn-dark" data-send hidden>Send inquiry</button>
+        </div>
       </form>
-      <div class="form-success" tabindex="-1" hidden>
+
+      <div class="sent" tabindex="-1" hidden>
         <h2>Thank you</h2>
-        <p>Your message has been sent. I will respond to you within 24-48 hours. Please check your junk mail for our reply.</p>
+        <p class="lead">Your inquiry is with Farah. She personally replies within 24-48 hours, so please keep an eye on your junk mail.</p>
+        <ol class="next-steps">
+          <li><strong>Quote and concept.</strong> Farah replies with a rough size, design concept and price.</li>
+          <li><strong>Secure your date.</strong> A $100 deposit confirms your booking.</li>
+          <li><strong>Your custom sketch.</strong> Refined with you until you love it.</li>
+          <li><strong>Final balance.</strong> Due seven days before your event.</li>
+          <li><strong>Delivery and setup.</strong> Farah personally sets up your cake.</li>
+        </ol>
       </div>
     </div>
 
+  </div>
+</section>
+
+<section class="demo" hidden>
+  <div class="container">
+    <div class="demo-head">
+      <p class="demo-badge">Demo preview</p>
+      <h2>What happens behind the scenes</h2>
+      <p>Nothing was sent. In the live site, this inquiry would produce these two emails instantly.</p>
+    </div>
+    <div class="demo-grid">
+      <article class="mail">
+        <p class="mail-label">Farah receives</p>
+        <div class="mail-card" data-mail-farah></div>
+      </article>
+      <article class="mail">
+        <p class="mail-label">The client receives</p>
+        <div class="mail-card" data-mail-client></div>
+      </article>
+    </div>
+    <button type="button" class="btn" data-restart>Try another inquiry</button>
   </div>
 </section>

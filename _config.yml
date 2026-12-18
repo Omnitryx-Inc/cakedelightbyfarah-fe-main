@@ -12,6 +12,9 @@ instagram: "https://www.instagram.com/cake_delight_by_farah/"
 form_endpoint: "https://forms.omnitryx.ca/contact"
 form_client: "cakedelightbyfarah"
 
+# Demo mode: the inquiry form sends nothing and instead previews the emails it would send.
+inquiry_demo: true
+
 markdown: kramdown
 
 plugins:

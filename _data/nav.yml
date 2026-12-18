@@ -3,4 +3,5 @@
 - { title: "Gallery", url: "/gallery/" }
 - { title: "Flavours", url: "/flavours/" }
 - { title: "Policies", url: "/policies/" }
-- { title: "Contact us", url: "/contact-us/" }
+- { title: "FAQ", url: "/faq/" }
+- { title: "Inquire", url: "/contact-us/" }
