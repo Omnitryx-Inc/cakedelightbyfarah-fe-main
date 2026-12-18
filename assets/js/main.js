@@ -13,7 +13,7 @@
   function setMenu(open) {
     document.body.classList.toggle('menu-open', open);
     toggle.setAttribute('aria-expanded', String(open));
-    $('.menu-label').textContent = open ? 'Close' : 'Menu';
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
   }
 
   toggle.addEventListener('click', function () {
