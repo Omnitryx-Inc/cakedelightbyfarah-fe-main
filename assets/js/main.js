@@ -6,6 +6,37 @@
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
   var clamp = function (v) { return Math.min(1, Math.max(0, v)); };
 
+  /* Smooth scrolling for mouse and trackpad. Touch keeps native momentum, and reduced motion keeps normal scrolling. */
+  var lenis = null;
+  if (window.Lenis && !reduced && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    lenis = new window.Lenis({ lerp: 0.085, wheelMultiplier: 0.9 });
+    var raf = function (time) {
+      lenis.raf(time);
+      requestAnimationFrame(raf);
+    };
+    requestAnimationFrame(raf);
+
+    /* Same page anchors glide too, landing below the fixed header */
+    document.addEventListener('click', function (e) {
+      var link = e.target.closest('a[href*="#"]');
+      if (!link || link.pathname !== location.pathname || link.host !== location.host) return;
+      var target = link.hash.length > 1 && document.getElementById(decodeURIComponent(link.hash.slice(1)));
+      if (!target) return;
+      e.preventDefault();
+      lenis.scrollTo(target, { offset: -100 });
+      history.pushState(null, '', link.hash);
+    });
+
+    if (location.hash) {
+      var start = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (start) window.addEventListener('load', function () { lenis.scrollTo(start, { offset: -100, immediate: true }); });
+    }
+  }
+
+  function holdScroll(hold) {
+    if (lenis) hold ? lenis.stop() : lenis.start();
+  }
+
   /* Header and menu */
   var header = $('.site-header');
   var toggle = $('.menu-toggle');
@@ -14,6 +45,7 @@
     document.body.classList.toggle('menu-open', open);
     toggle.setAttribute('aria-expanded', String(open));
     toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    holdScroll(open);
   }
 
   toggle.addEventListener('click', function () {
@@ -216,12 +248,14 @@
         load(set.indexOf(piece));
         box.showModal();
         document.body.style.overflow = 'hidden';
+        holdScroll(true);
       });
     });
 
     box.addEventListener('close', function () {
       document.body.style.overflow = '';
-      if (opener) opener.focus();
+      holdScroll(false);
+      if (opener) opener.focus({ preventScroll: true });
     });
     box.addEventListener('click', function (e) { if (e.target === box) box.close(); });
     box.addEventListener('keydown', function (e) {

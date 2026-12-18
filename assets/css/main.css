@@ -14,6 +14,24 @@
 	--ease: cubic-bezier(0.2, 0.7, 0.1, 1);
 }
 
+/* Smooth scrolling (Lenis) */
+html.lenis,
+html.lenis body {
+	height: auto;
+}
+
+.lenis.lenis-smooth {
+	scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+	overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+	overflow: hidden;
+}
+
 @view-transition {
 	navigation: auto;
 }
